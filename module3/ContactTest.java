@@ -38,4 +38,13 @@ public class ContactTest {
         assertEquals("", empty.getName());
         assertEquals("", empty.getPhone());
     }
+
+    @Test
+    void constructor_sameNameDifferentPhones_keepsContactsIndependent() {
+        Contact other = new Contact("Ada Lovelace", "+1 617 555 0199");
+        assertNotSame(contact, other);
+        assertEquals(contact.getName(), other.getName());
+        assertEquals("+1 617 555 0101", contact.getPhone());
+        assertEquals("+1 617 555 0199", other.getPhone());
+    }
 }
